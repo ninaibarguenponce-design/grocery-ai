@@ -32,8 +32,9 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .clock{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
 .clock .d{font-weight:600}
 .clock .sim{font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--amber);background:var(--amber-soft);padding:2px 7px;border-radius:999px}
-.tabs{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
-.tabs button{all:unset;cursor:pointer;padding:9px 12px 10px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs{display:flex;gap:0;margin-top:10px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:9px 8px 10px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+@media (min-width:480px){.tabs{gap:2px}.tabs button{padding:9px 12px 10px}}
 .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--brand)}
 .tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 .tabs .count{font:500 11px var(--mono);background:var(--sunk);padding:1px 6px;border-radius:999px;margin-left:4px}
@@ -71,10 +72,36 @@ p{margin:0}
 .days.red{color:var(--red)} .days.amber{color:var(--amber)} .days.green{color:var(--green)}
 /* check-in */
 .checkin{border:1px solid var(--brand);background:var(--brand-soft)}
-.q{display:grid;gap:8px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
-.q:first-of-type{border-top:0}
-.q .txt{font-weight:600}
-.q .row .btn{flex:1;min-width:90px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.tile{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;font-weight:600;font-size:14px;line-height:1.25}
+.tile .emo{margin:0}
+.tile span:last-child{flex:1;min-width:0}
+.tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tile[aria-pressed="true"]::after{content:"✓";font-weight:800}
+.tile.ate[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green)}
+.tile.ate[aria-pressed="true"]::after{color:var(--green)}
+.tile.toss[aria-pressed="true"]{background:var(--red-soft);border-color:var(--red)}
+.tile.toss[aria-pressed="true"]::after{color:var(--red)}
+.tile small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.tilewrap{display:grid;gap:4px;background:var(--green-soft);border:1px solid var(--green);border-radius:12px;padding-bottom:8px}
+.tilewrap .tile.ate[aria-pressed="true"]{background:transparent;border-color:transparent}
+.tilestep{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px}
+.tilestep .chip{padding:5px 8px;font-size:12px;background:var(--surface);white-space:nowrap}
+.tilestep .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--surface)}
+/* "Did you eat it all?" in the Fridge list */
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sunk);border-radius:10px;padding:8px 10px;font-size:14px}
+.ask .q{flex-basis:100%;font-weight:600}
+.item .ask{grid-column:1/-1}
+/* Coming up: compact chips */
+.remchips{display:flex;flex-wrap:wrap;gap:6px}
+.remchip{display:inline-flex;align-items:center;gap:6px;background:var(--amber-soft);border-radius:999px;padding:4px 4px 4px 10px;font-size:14px;font-weight:600;max-width:100%}
+.remchip .emo{margin:0;font-size:18px}
+.remchip > span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remchip .x{border:0;background:none;color:var(--muted);cursor:pointer;width:28px;height:28px;border-radius:50%;font-size:12px}
+.remchip .x:hover{background:var(--surface);color:var(--ink)}
+.remchip .x:focus-visible{outline:2px solid var(--brand)}
+.date.suggest{border-color:var(--amber)!important;background:var(--amber-soft)!important}
+.meta .some{font-weight:600;color:var(--ink)}
 /* scan */
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sample{cursor:pointer;border:2px solid var(--line);border-radius:12px;background:var(--sunk);padding:6px;text-align:left;display:grid;gap:6px}
@@ -96,7 +123,8 @@ p{margin:0}
 .ritem{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .ritem.off{opacity:.55}
 .ritem .raw{font:500 12px var(--mono);color:var(--muted)}
-.ritem .fields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:6px}
+.ritem .fields{display:grid;grid-template-columns:auto minmax(0,1fr) 88px;gap:6px;align-items:center}
+.ritem .fields .emo{margin-right:2px}
 .ritem .fields2{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px}
 .ritem input[type=text],.ritem input[type=number],.ritem input[type=date],.ritem select,.field{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 9px;font-size:14px}
 .ritem input[type=checkbox]{width:18px;height:18px;margin-top:4px;accent-color:var(--brand)}
@@ -139,7 +167,47 @@ table.log th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:
 .foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
 .empty{text-align:center;padding:26px 10px;display:grid;gap:10px;justify-items:center}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
-@media (prefers-reduced-motion:reduce){.progress div.on::before{animation:none}}
+.card{scroll-margin-top:130px}
+/* food emojis: outer .emo handles pop/hop/drop, inner .e handles the stage motion */
+.emo{display:inline-block;font-size:22px;line-height:1;margin-right:8px;vertical-align:-4px;transform-origin:50% 85%}
+.emo .e{display:inline-block;transform-origin:50% 85%}
+button.emo{border:0;background:none;color:inherit;padding:3px;margin:-3px 5px -3px -3px;cursor:pointer;border-radius:8px;font-size:22px;line-height:1}
+button.emo:hover{background:var(--sunk)}
+button.emo:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.e.bob{animation:bob 3.2s ease-in-out infinite}
+.e.wiggle{animation:wiggle 4s ease-in-out infinite}
+.e.bounce{animation:bounce 1.3s ease-in-out infinite}
+.emo.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.emo.hop{animation:hop .45s ease-out both}
+.emo.drop{animation:drop .45s ease-in both}
+.emo.hop .e,.emo.drop .e{animation:none}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes wiggle{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-12deg)}85%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}95%{transform:rotate(3deg)}}
+@keyframes bounce{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-6px)}38%{transform:translateY(0) scale(1.06,.94)}46%{transform:translateY(-2px)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes hop{40%{transform:translateY(-14px) scale(1.15)}100%{transform:translateY(0)}}
+@keyframes drop{100%{transform:translateY(18px) rotate(25deg) scale(.6);opacity:0}}
+.item .bar.pulse{animation:barpulse 1.4s ease-in-out infinite alternate}
+@keyframes barpulse{to{opacity:.35}}
+.tabs .count.urgent{background:var(--red);color:var(--surface)}
+/* nudge banner, reminders, fun facts */
+.nudge{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px}
+.nudge .msg{flex:1 1 200px;font-weight:600}
+.nudge .emo{margin-right:0}
+.nudge .row{gap:6px}
+.remind{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.rem{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.frow .emo{margin:0}
+.fact{font-size:13px;background:var(--sunk);border-radius:8px;padding:7px 10px;margin-top:6px}
+.funfact .row .btn{min-width:34px;text-align:center}
+.ffbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;margin-top:10px;min-height:68px;font-size:15px}
+.ffbody .emo{margin:0;font-size:30px}
+.ffbody p{margin-top:2px}
+.ffbody.fade{animation:ffin .4s ease-out}
+@keyframes ffin{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.ffbody.fade{animation:none}}
+@media (prefers-reduced-motion:reduce){.progress div.on::before,.emo,.emo .e,.item .bar.pulse{animation:none!important}}
 </style>
 
 <div class="app">
@@ -161,7 +229,8 @@ const KEY = "grocery-ai-v1";
 const MODEL_READ = "claude-sonnet-5-5", MODEL_RECIPE = "claude-haiku-5-5";
 
 /* ---------- state ---------- */
-const blank = () => ({profile:{diets:[],dislikes:""}, today:null, items:[], answered:{}, receipts:[], tests:[], tab:"fridge"});
+const blank = () => ({profile:{diets:[],dislikes:""}, today:null, items:[], answered:{}, receipts:[], tests:[], tab:"fridge",
+  snoozed:{}, later:null, haul:null, demo:true}); // demo: show the date-skip buttons; snoozed: {date:[ids]} reminders dismissed for that day; later: date the nudge banner was put off; haul: item ids for the fun-facts card
 let S = blank();
 try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) S = Object.assign(blank(), s); }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
@@ -201,54 +270,380 @@ const bestZone = fkId => { if (fkId == null || !FK[fkId]) return "fridge"; for (
 const fkIndexByName = new Map(FK.map((r, i) => [r[0].toLowerCase(), i]));
 const rangeText = r => r ? (r[0] === r[1] ? `${r[0]} days` : `${r[0]}–${r[1]} days`) : null;
 
+/* ---------- stages, food emojis & fun facts (worked out at display time, never stored) ---------- */
+const stage = d => d < 0 ? "past" : d <= 2 ? "urgent" : d <= 5 ? "expiring" : "fresh";
+const MOTION = {fresh:"", expiring:"wiggle", urgent:"bounce", past:""}; // only food that needs attention moves
+const reduceMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){ return false; } };
+// Order matters: the first rule that matches wins, so specific foods come before the general words they contain.
+const RULES = [
+  [/leftover|main dish|casserole|entree|vacuum-packed dinner|kabob/, "🍱", null],
+  [/canned goods/, "🥫", null],
+  [/corned beef|pastrami/, "🥩", "beef"],
+  [/lemongrass/, "🌿", "herbs"],
+  [/broth|stock|soup|\bstews\b|bouillon|consomm/, "🍲", "soup"],
+  [/ice cream|sherbet|sorbet|ice pop/, "🍦", "icecream"],
+  [/cheesecake|\bcakes?\b|muffin|cupcake/, "🧁", null],
+  [/\bpies?\b|pie crust|quiche/, "🥧", null],
+  [/cookie|macaroon/, "🍪", null],
+  [/doughnut|danish|pastry|pastries|eclair|cinnamon roll|croissant/, "🥐", null],
+  [/chocolate/, "🍫", "chocolate"],
+  [/juice|\bnectar\b|cider|punch|fruit drink/, "🧃", "juice"],
+  [/coffee/, "☕", "coffee"],
+  [/\btea\b/, "🍵", "tea"],
+  [/wine/, "🍷", "wine"],
+  [/popcorn/, "🍿", null],
+  [/tortilla|taco/, "🌮", "tortilla"],
+  [/salad|spring mix|slaw/, "🥗", "salad"],
+  [/strawberr/, "🍓", "strawberry"],
+  [/tomato/, "🍅", "tomato"],
+  [/cherr/, "🍒", "cherry"],
+  [/blueberr|raspberr|blackberr|boysenberr|cranberr|currant|berries/, "🫐", "berries"],
+  [/banana|plantain/, "🍌", "banana"],
+  [/avocado|guacamole/, "🥑", "avocado"],
+  [/pineapple/, "🍍", "pineapple"],
+  [/citrus|lemon|lime|orange|grapefruit|tangerine|clementine|kumquat|yuzu/, "🍋", "citrus"],
+  [/grape/, "🍇", "grape"],
+  [/apple/, "🍎", "apple"],
+  [/mango|papaya|passionfruit|guava/, "🥭", "mango"],
+  [/melon|cantaloupe|honeydew/, "🍉", "melon"],
+  [/peach|nectarine|plums?\b|(?<!prickly )pears?\b|apricot/, "🍑", "peach"],
+  [/kiwi/, "🥝", "kiwi"],
+  [/coconut/, "🥥", "coconut"],
+  [/peanut|almond|walnut|cashew|pecan|pistachio|macadamia|pine nut|\bnuts\b/, "🥜", "nuts"],
+  [/broccoli|cauliflower|brussels/, "🥦", "broccoli"],
+  [/spinach|lettuce|greens|kale|chard|arugula|bok choy|cabbage|radicchio/, "🥬", "greens"],
+  [/carrot|parsnip/, "🥕", "carrot"],
+  [/\bcorn\b/, "🌽", "corn"],
+  [/sweet potato|\byams?\b/, "🍠", "sweetpotato"],
+  [/potato/, "🥔", "potato"],
+  [/zucchini|cucumber/, "🥒", "zucchini"],
+  [/pumpkin|squash/, "🎃", "pumpkin"],
+  [/\bspices?\b|seasoning|garlic powder|onion powder|chili powder|black pepper|cinnamon|cumin|nutmeg|garam masala/, "🧂", "spice"],
+  [/jalap|hot pepper|serrano|habanero/, "🌶️", "hotpepper"],
+  [/\bpeppers?\b/, "🫑", "pepper"],
+  [/eggplant/, "🍆", "eggplant"],
+  [/mushroom/, "🍄", "mushroom"],
+  [/garlic/, "🧄", "garlic"],
+  [/onion|leek|shallot|scallion|chive/, "🧅", "onion"],
+  [/ginger/, "🌿", "ginger"],
+  [/cilantro|coriander/, "🌿", "cilantro"],
+  [/basil|parsley|mint|thyme|rosemary|oregano|lemongrass|herb/, "🌿", "herbs"],
+  [/edamame|\bbeans?\b|\bpeas?\b|lentil|chickpea|sprouts/, "🫘", "beans"],
+  [/shrimp|prawn|crayfish/, "🦐", "shrimp"],
+  [/lobster/, "🦞", "lobster"],
+  [/crab/, "🦀", "crab"],
+  [/oysters\b|clam|mussel|scallop|squid|shellfish/, "🦪", "shellfish"],
+  [/fish|salmon|tuna|\bcod\b|trout|anchov|herring|caviar|surimi/, "🐟", "fish"],
+  [/hummus|tahini|falafel/, "🥙", "hummus"],
+  [/pasta|noodle|spaghetti|macaroni/, "🍝", "pasta"],
+  [/\brice\b|quinoa/, "🍚", "rice"],
+  [/bagel/, "🥯", "bagel"],
+  [/bread|\bbuns?\b|rolls|baguette|sourdough/, "🍞", "bread"],
+  [/pizza/, "🍕", "pizza"],
+  [/yogurt|kefir/, "🥣", "yogurt"],
+  [/cheese|ricotta|mozzarella|cheddar|parmesan|brie|quark|curds/, "🧀", "cheese"],
+  [/buttermilk|milk|cream|half and half|half & half|creamer/, "🥛", "milk"],
+  [/butter|margarine|ghee/, "🧈", "butter"],
+  [/\beggs?\b/, "🥚", "eggs"],
+  [/bacon/, "🥓", "bacon"],
+  [/hot dog/, "🌭", null],
+  [/chicken|turkey|poultry|duck|goose|\bhens?\b|capon|quail|pheasant|giblets|turducken/, "🍗", "chicken"],
+  [/sauce|salsa|ketchup|mustard|mayonnaise|dressing|relish|marinade|gravy|\bpaste\b|chutney|pesto|vinegar/, "🥫", "sauce"],
+  [/beef|steak|lamb|veal|pork|venison|bison|goat|\bham\b|sausage|chorizo|bratwurst|salami|prosciutto|pastrami|jerky|meat|rabbit|ribs/, "🥩", "beef"],
+  [/tofu|tempeh|\bsoy/, "🥢", "tofu"],
+  [/honey|syrup|molasses|\bjams?\b|jelly|preserves/, "🍯", "honey"],
+  [/olive|\boils?\b/, "🫒", "olive"],
+  [/cereal|granola|\boats?\b|oatmeal|grits|polenta/, "🥣", "cereal"],
+  [/flour|cornmeal|barley|\brye\b|spelt|farro|millet|sorghum|teff|amaranth|buckwheat|bulgur|wheat/, "🌾", "grain"],
+  [/chips|pretzel|cracker/, "🥨", null],
+];
+// Fallback by FoodKeeper category
+const CATS = [
+  [/^Dairy/, "🥛", "c_dairy"], [/^Meat/, "🥩", "c_meat"], [/^Poultry/, "🍗", "c_poultry"], [/^Seafood/, "🐟", "c_seafood"],
+  [/^Vegetarian/, "🥢", "c_veg_protein"], [/^Deli/, "🥪", "c_deli"], [/Bakery|Refrigerated Dough/, "🍞", "c_bakery"],
+  [/Baking/, "🌾", "c_baking"], [/^Grains/, "🌾", "c_grains"], [/Fresh Fruits/, "🍎", "c_fruit"], [/Fresh Vegetables/, "🥕", "c_veg"],
+  [/Frozen/, "🧊", "c_frozen"], [/^Condiments/, "🥫", "c_condiments"], [/^Shelf Stable/, "🥫", "c_shelf"], [/^Beverages/, "🧃", "c_drinks"],
+];
+const FACTS = {
+  soup:["Stock is usually simmered from bones, while broth is made mostly from meat or vegetables.","Many soups and stews taste even better the next day, once the flavours have had time to blend."],
+  icecream:["Ice cream is churned while it freezes so the ice crystals stay tiny and smooth.","Sorbet has no dairy at all, while sherbet has a little."],
+  chocolate:["Chocolate comes from the seeds of the cacao tree.","White chocolate has cocoa butter but no cocoa solids."],
+  juice:["Oranges are a natural cross between the pomelo and the mandarin.","Store-bought juice is pasteurized so it's safe and keeps longer."],
+  coffee:["Coffee beans are the seeds of a cherry-like fruit.","Coffee keeps its flavour longest in an airtight container away from light."],
+  tea:["Green, black and oolong tea all come from the same plant, Camellia sinensis.","Herbal \"teas\" like peppermint aren't technically tea at all."],
+  wine:["Most of the world's wine comes from one grape species, Vitis vinifera.","An opened bottle of wine keeps longer corked and in the fridge."],
+  tortilla:["People in Mesoamerica have been making corn tortillas for thousands of years.","Flour tortillas are traditional in northern Mexico, where wheat grows well."],
+  salad:["The word salad comes from the Latin word for salt.","Dressing a salad right before serving keeps the leaves crisp."],
+  strawberry:["A strawberry wears its seeds on the outside, about 200 of them.","Botanically, strawberries aren't true berries, but bananas are.","Strawberries are members of the rose family."],
+  tomato:["Tomatoes are botanically fruits; in fact, they're berries.","In 1893 the US Supreme Court ruled that tomatoes count as vegetables for import taxes.","Whole tomatoes keep their flavour best on the counter rather than in the fridge."],
+  cherry:["Cherries are stone fruits, cousins of plums, peaches and almonds.","Sweet cherries and sour cherries are two different species."],
+  berries:["Blueberries are one of the few fruits native to North America.","A raspberry is a cluster of tiny fruits called drupelets, each with its own seed.","Fresh cranberries bounce and float, which is why bogs are flooded at harvest time."],
+  banana:["Botanically, a banana is a berry.","Bananas curve because they grow upward, toward the sun.","A banana plant is a giant herb, not a tree."],
+  avocado:["An avocado is a big berry with a single seed.","Avocados only start to ripen after they're picked.","Every Hass avocado traces back to one tree planted in California in the 1920s."],
+  pineapple:["A pineapple is lots of flowers fused together into one fruit.","A pineapple plant takes about two years to grow a single fruit."],
+  citrus:["Oranges are a natural cross between the pomelo and the mandarin.","Grapefruit got its name because it grows in clusters, like grapes."],
+  grape:["Grapes are true berries.","Raisins are simply grapes that have been dried."],
+  apple:["Apples float because about a quarter of their volume is air.","Apples belong to the rose family, along with pears and plums.","Thousands of apple varieties are grown around the world."],
+  mango:["Mangoes are related to cashews and pistachios.","The mango is the national fruit of India."],
+  melon:["Watermelon is about 92% water.","Melons are in the same plant family as cucumbers and pumpkins."],
+  peach:["Nectarines are basically peaches without the fuzz, thanks to a single gene.","Peaches, plums and apricots are all stone fruits."],
+  kiwi:["Kiwifruit used to be called Chinese gooseberry.","Kiwifruit was renamed after New Zealand's national bird."],
+  coconut:["A coconut isn't a true nut; it's a fruit called a drupe.","Coconut water is the clear liquid inside young green coconuts."],
+  nuts:["Peanuts aren't nuts; they're legumes, like beans and peas.","Almonds are the seeds of a fruit closely related to peaches.","Cashews grow hanging from the bottom of a fruit called a cashew apple."],
+  broccoli:["Broccoli, cabbage, kale and cauliflower are all the same plant species.","The broccoli we eat is a bunch of tiny flower buds that haven't opened yet."],
+  greens:["Lettuce is in the same plant family as sunflowers.","Spinach, a common salad green, is a close relative of beets and chard.","Leafy greens stay crisp longer with a dry paper towel in the bag to soak up extra moisture."],
+  carrot:["The first cultivated carrots were purple or yellow, not orange.","Most bagged baby carrots are regular carrots cut and peeled into little pieces."],
+  corn:["An ear of corn almost always has an even number of rows.","Each strand of corn silk connects to a single kernel."],
+  sweetpotato:["Sweet potatoes are only distant relatives of regular potatoes.","Sweet potatoes belong to the morning glory family."],
+  potato:["A potato is a tuber, a swollen underground stem.","In 1995 potatoes became the first food grown in space."],
+  zucchini:["Zucchini is botanically a fruit.","Zucchini flowers are edible too."],
+  pumpkin:["Pumpkins are a type of winter squash.","Pumpkin and squash flowers are edible."],
+  spice:["Black pepper was once so valuable it was traded like money.","Ground spices lose their flavour faster than whole ones."],
+  hotpepper:["A pepper's heat is measured in Scoville heat units.","Most of a chili's heat is in the white ribs inside, not just the seeds.","Jalapeños are named after Xalapa, a city in Mexico."],
+  pepper:["A green bell pepper is usually just an unripe red, yellow or orange one.","Bell peppers are botanically fruits."],
+  eggplant:["Eggplants are berries, botanically speaking.","Some early eggplants were small and white, which is how they got their English name."],
+  mushroom:["Mushrooms are fungi, which are closer relatives of animals than of plants.","Mushrooms keep best in a paper bag in the fridge."],
+  garlic:["Garlic is a close relative of onions, leeks and chives.","Each clove in a head of garlic can grow into a whole new plant."],
+  onion:["Cutting an onion releases a sulfur gas that makes your eyes water.","People have been growing onions for thousands of years."],
+  ginger:["Ginger is a rhizome, an underground stem.","Ginger is related to turmeric and cardamom."],
+  cilantro:["Cilantro and coriander come from the same plant: the leaves versus the seeds.","Some people taste soap in cilantro, partly because of their genes."],
+  herbs:["Basil, mint, rosemary and thyme are all in the mint family.","Many fresh herbs keep longer with their stems in a glass of water, like flowers."],
+  beans:["Beans and peas are legumes, which help put nitrogen back into the soil.","Edamame are young soybeans picked while they're still green."],
+  hummus:["Hummus means \"chickpeas\" in Arabic.","Classic hummus blends chickpeas with tahini, lemon and garlic."],
+  pasta:["Al dente means \"to the tooth\" in Italian.","Fresh pasta cooks in just a few minutes, much faster than dried."],
+  rice:["Rice is a staple food for more than half the people on Earth.","Brown rice keeps its bran layer, which white rice has polished off."],
+  bagel:["Bagels are boiled before they're baked, which gives them their chewy crust.","An everything bagel is usually topped with sesame, poppy seeds, garlic, onion and salt."],
+  bread:["Bread goes stale faster in the fridge than on the counter.","Sourdough rises with wild yeast and friendly bacteria instead of packaged yeast."],
+  pizza:["Pizza Margherita's red, white and green match the Italian flag.","Leftover pizza keeps 3 to 4 days in the fridge."],
+  yogurt:["Yogurt is made by friendly bacteria that turn milk sugar into lactic acid.","Greek yogurt is strained to remove much of its whey, which makes it thick."],
+  cheese:["It takes about 10 pounds of milk to make one pound of cheese.","Cheddar is named after the village of Cheddar in England.","Mozzarella was first made from water buffalo milk."],
+  milk:["Milk is homogenized so the cream doesn't rise to the top.","Half-and-half is a mix of milk and cream."],
+  butter:["It takes about 21 pounds of milk to make a pound of butter.","Butter is made by churning cream until the fat clumps together."],
+  eggs:["Brown and white eggs are the same inside; shell colour depends on the hen's breed.","An eggshell has thousands of tiny pores.","A fresh egg sinks in water, while an older one tends to float."],
+  bacon:["In the US, bacon is usually made from pork belly.","Bacon is cured with salt, which is how people kept it before fridges."],
+  chicken:["Chicken thighs are dark meat because those muscles work harder and store more oxygen.","The USDA safe cooking temperature for chicken is 165°F.","Rotisserie means cooked on a turning spit."],
+  sauce:["Salsa simply means \"sauce\" in Spanish.","Ketchup was sold as a medicine in the 1830s."],
+  fish:["Fresh fish should smell like the sea, not fishy.","Fish is done when it turns opaque and flakes easily with a fork.","Wild salmon get their pink colour from the krill and shrimp they eat."],
+  shrimp:["Shrimp turn pink when cooked because heat frees a red pigment called astaxanthin."],
+  lobster:["Lobster was once so plentiful in New England that it was considered cheap food."],
+  crab:["Crabs usually walk sideways because of the way their legs bend."],
+  shellfish:["An oyster can filter about 50 gallons of water a day."],
+  beef:["\"80/20\" ground beef means 80% lean meat and 20% fat.","The USDA safe cooking temperature for ground beef is 160°F."],
+  tofu:["Tofu is made a bit like cheese: soy milk is curdled and pressed into blocks.","Extra-firm tofu has had more water pressed out than silken tofu."],
+  honey:["Sealed honey can last for years because it holds so little water.","Bees visit millions of flowers to make one pound of honey."],
+  olive:["Olives are fruits, and fresh ones are too bitter to eat until they're cured.","Extra virgin olive oil is pressed without heat or chemicals."],
+  cereal:["Rolled oats are oat kernels that have been steamed and flattened."],
+  grain:["Whole wheat flour keeps the bran and germ that white flour removes."],
+  c_dairy:["Pasteurization, used on most milk today, is named after Louis Pasteur."],
+  c_meat:["Keeping raw meat on the bottom shelf stops its juices dripping onto other food."],
+  c_poultry:["The USDA safe cooking temperature for all poultry is 165°F."],
+  c_seafood:["Fresh seafood should smell like the sea, not fishy."],
+  c_veg_protein:["Tofu, tempeh, miso and edamame all come from soybeans."],
+  c_deli:["Deli is short for delicatessen, from a German word for fine foods."],
+  c_bakery:["Bread goes stale faster in the fridge than on the counter."],
+  c_baking:["Baking soda needs an acid to make bubbles; baking powder brings its own."],
+  c_grains:["Whole grains keep all three parts of the kernel: bran, germ and endosperm."],
+  c_fruit:["Some fruits, like bananas, avocados and pears, keep ripening after they're picked."],
+  c_veg:["The crisper drawer holds in moisture, which helps vegetables stay crisp longer."],
+  c_frozen:["Food kept at 0°F stays safe indefinitely; freezer times are about taste and texture."],
+  c_condiments:["Ketchup was sold as a medicine in the 1830s."],
+  c_shelf:["Canning was invented in the early 1800s to help feed French troops."],
+  c_drinks:["Store-bought juice is pasteurized so it's safe and keeps longer."],
+};
+const lookCache = new Map();
+function foodLook(fkId, name){
+  const ck = `${fkId}|${name}`; if (lookCache.has(ck)) return lookCache.get(ck);
+  const row = fkId != null && FK[fkId] ? FK[fkId] : null;
+  const find = (list, s) => s ? list.find(([re]) => re.test(s)) : null;
+  const m = find(RULES, row?.[0].toLowerCase()) || find(CATS, row?.[1]) || find(RULES, String(name || "").toLowerCase());
+  const look = m ? {e: m[1], key: m[2]} : {e: "🛒", key: null};
+  lookCache.set(ck, look); return look;
+}
+const lookOf = i => foodLook(i.fkId, i.name);
+const hashOf = s => { let n = 0; for (const c of String(s)) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n; };
+function factsFor(i){
+  const look = lookOf(i);
+  if (FACTS[look.key]) return FACTS[look.key];
+  const cat = i.fkId != null && FK[i.fkId] ? CATS.find(([re]) => re.test(FK[i.fkId][1])) : null;
+  return cat ? FACTS[cat[2]] : [`Your dates come from the USDA FoodKeeper, which covers ${FK.length} foods.`];
+}
+const factFor = (i, turn = 0) => { const f = factsFor(i); return f[(hashOf(i.id) + turn) % f.length]; };
+// The emoji glyph is decorative (hidden from screen readers); buttons carry their own label.
+function emo(look, {anim = "", id = null, pop = null, button = null} = {}){
+  const inner = h("span", {class: "e" + (anim ? " " + anim : ""), "aria-hidden": "true"}, look.e);
+  const attrs = {class: "emo" + (pop != null ? " pop" : ""), "data-emo": id, style: pop != null ? `animation-delay:${pop * 90}ms` : null};
+  return button ? h("button", {...attrs, type: "button", ...button}, inner) : h("span", {...attrs, "aria-hidden": "true"}, inner);
+}
+/* rotating fun fact: cycles across different foods in the fridge before repeating one; foods from today's scan go first */
+let factIdx = 0, factPaused = false;
+function funPool(){
+  const fresh = S.haul?.date === today() ? S.haul.ids : [];
+  const list = active().sort((a, b) => (fresh.includes(b.id) ? 1 : 0) - (fresh.includes(a.id) ? 1 : 0) || daysLeft(a) - daysLeft(b));
+  const seen = new Set(), foods = list.filter(i => { const k = lookOf(i).key || i.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const pairs = [], texts = new Set(), rounds = Math.max(0, ...foods.map(i => factsFor(i).length));
+  for (let r = 0; r < rounds; r++) foods.forEach(i => { const f = factsFor(i); if (r >= f.length) return;
+    const t = f[(hashOf(i.id) + r) % f.length]; if (!texts.has(t)){ texts.add(t); pairs.push([i, t]); } });
+  return pairs;
+}
+function paintFact(manual = false, animate = false){
+  const card = document.getElementById("funfact"); if (!card) return;
+  const pool = funPool(); if (!pool.length) return;
+  factIdx = ((factIdx % pool.length) + pool.length) % pool.length;
+  const [i, t] = pool[factIdx], body = card.querySelector(".ffbody");
+  body.setAttribute("aria-live", manual ? "polite" : "off"); // announce only when the viewer asked for the next fact
+  body.replaceChildren(emo(lookOf(i)), h("div", {}, h("b", {}, i.name), h("p", {}, t)));
+  card.querySelector(".ffcount").textContent = `${factIdx + 1} of ${pool.length}`;
+  if (animate && !reduceMotion()){ body.classList.remove("fade"); void body.offsetWidth; body.classList.add("fade"); }
+}
+setInterval(() => { // next fact every 9 s; paused on hover/focus, in a hidden tab, or with reduced motion
+  if (factPaused || document.hidden || reduceMotion() || !document.getElementById("funfact")) return;
+  factIdx++; paintFact(false, true);
+}, 9000);
+let popIds = null;          // ids added by the last scan, popped in one after another on the next render
+let openFact = null;        // item id whose fun fact is showing in the Fridge list
+const factTurn = new Map(); // which fact to show next per item
+
 /* ---------- item helpers ---------- */
 const active = () => S.items.filter(i => i.status === "active");
+// "Did you eat it all?": answering "some is left" sets partial; tossing a partly eaten food counts about half its price as waste
+const wasteOf = i => i.status === "tossed" ? (i.partial ? Math.round(Math.round(i.price * 100) / 2) / 100 : i.price) : 0;
+function eatSome(i){ i.partial = true; (S.answered[today()] ||= []).push(i.id); } // rest stays in the fridge; don't ask again today
 const daysLeft = i => diff(i.expires, today());
 const tone = d => d <= 2 ? "red" : d <= 5 ? "amber" : "green";
 const daysText = d => d < 0 ? `Past date by ${-d} day${d === -1 ? "" : "s"}` : d === 0 ? "Use today" : `${d} day${d === 1 ? "" : "s"} left`;
+const closing = new Set();
 function closeItem(id, status){
-  const it = S.items.find(x => x.id === id); if (!it) return;
-  it.status = status; it.closedOn = today(); save(); render();
-  toast(status === "tossed" ? `Tossed ${it.name}: ${$m(it.price)} added to waste` : `Nice, ${it.name} marked as eaten`);
+  const it = S.items.find(x => x.id === id); if (!it || closing.has(id)) return;
+  // Eaten: the emoji hops; tossed: it drops. Then the item leaves the list.
+  const els = document.querySelectorAll(`[data-emo="${id}"]`);
+  els.forEach(el => { el.classList.remove("pop"); el.style.animationDelay = ""; el.classList.add(status === "tossed" ? "drop" : "hop"); });
+  closing.add(id);
+  setTimeout(() => {
+    closing.delete(id);
+    it.status = status; it.closedOn = today(); if (openFact === id) openFact = null; save(); render();
+    toast(status === "tossed" ? `Tossed ${it.partial ? "the rest of the " + it.name.toLowerCase() : it.name}: ${$m(wasteOf(it))} added to waste` : `Nice, ${it.name} marked as eaten`);
+  }, els.length && !reduceMotion() ? 460 : 0);
+}
+const urgentItems = () => active().filter(i => stage(daysLeft(i)) === "urgent").sort((a, b) => daysLeft(a) - daysLeft(b));
+function goCheckIn(){
+  S.tab = "fridge"; save(); render();
+  (document.getElementById("checkin") || document.getElementById("eatfirst"))?.scrollIntoView({block: "start", behavior: reduceMotion() ? "auto" : "smooth"});
 }
 
 /* ---------- header ---------- */
-const TABS = [["fridge","Fridge"],["scan","Scan receipt"],["recipes","Recipes"],["waste","Waste"],["settings","Settings"]];
+const TABS = [["fridge","Fridge"],["scan","Scan"],["recipes","Recipes"],["waste","Waste"],["settings","Settings"]];
 function renderHeader(){
   const t = document.getElementById("tabs"); t.replaceChildren();
+  const urgentN = urgentItems().length;
   for (const [id, label] of TABS){
     const n = id === "fridge" ? active().length : null;
-    t.append(h("button", {role:"tab", "aria-selected": String(S.tab === id), onclick: () => { S.tab = id; save(); render(); window.scrollTo(0,0); }}, label, n ? h("span", {class:"count"}, n) : null));
+    t.append(h("button", {role:"tab", "aria-selected": String(S.tab === id), onclick: () => { S.tab = id; save(); render(); window.scrollTo(0,0); }}, label,
+      n ? h("span", {class:"count" + (urgentN ? " urgent" : ""), title: urgentN ? `${urgentN} need eating in 2 days or less` : null}, n) : null));
   }
   const c = document.getElementById("clock"); c.replaceChildren(...[
     h("span", {class:"sub"}, "Today"), h("span", {class:"d"}, nice(today())),
     S.today ? h("span", {class:"sim"}, "Simulated") : null,
-    h("button", {class:"btn small", title:"Move the app's date forward one day", onclick: () => { S.today = addDays(today(), 1); save(); render(); }}, "+1 day"),
-    h("button", {class:"btn small", title:"Skip ahead three days to trigger check-ins", onclick: () => { S.today = addDays(today(), 3); save(); render(); toast("Skipped ahead 3 days"); }}, "+3 days"),
-    S.today ? h("button", {class:"btn small ghost", onclick: () => { S.today = null; save(); render(); }}, "Real date") : null
+    // demo controls: turn off in Settings › Demo mode
+    S.demo ? h("button", {class:"btn small", title:"Move the app's date forward one day", onclick: () => { S.today = addDays(today(), 1); save(); render(); }}, "+1 day") : null,
+    S.demo ? h("button", {class:"btn small", title:"Skip ahead three days to trigger check-ins", onclick: () => { S.today = addDays(today(), 3); save(); render(); toast("Skipped ahead 3 days"); }}, "+3 days") : null,
+    S.demo && S.today ? h("button", {class:"btn small ghost", onclick: () => { S.today = null; save(); render(); }}, "Real date") : null
   ].filter(Boolean));
 }
 
 /* ---------- FRIDGE ---------- */
+let ci = null;  // check-in in progress: {date, step, eaten:Set, some:Set (ate some, rest left), tossed:Set}
+let ask = null; // Fridge list item showing "Did you eat it all?"
+const ateAll = i => ci.eaten.has(i.id) && !ci.some.has(i.id);
+function finishCheckIn(due){
+  if (ci.busy) return; ci.busy = true;
+  const eaten = due.filter(ateAll);
+  const some = due.filter(i => ci.eaten.has(i.id) && ci.some.has(i.id));
+  const tossed = due.filter(i => ci.tossed.has(i.id) && !ateAll(i));                 // tosses whatever is left
+  const rest = due.filter(i => !eaten.includes(i) && !tossed.includes(i));          // still have it: ask again tomorrow
+  eaten.forEach(i => document.querySelectorAll(`[data-emo="${i.id}"]`).forEach(el => { el.classList.remove("pop"); el.classList.add("hop"); }));
+  tossed.forEach(i => document.querySelectorAll(`[data-emo="${i.id}"]`).forEach(el => { el.classList.remove("pop"); el.classList.add("drop"); }));
+  setTimeout(() => {
+    some.forEach(i => { i.partial = true; });
+    for (const [arr, status] of [[eaten, "eaten"], [tossed, "tossed"]]) arr.forEach(i => { i.status = status; i.closedOn = today(); });
+    (S.answered[today()] ||= []).push(...rest.map(i => i.id));
+    ci = null; save(); render();
+    const kept = some.filter(i => !tossed.includes(i)).length;
+    const parts = [eaten.length ? `${eaten.length} eaten` : "", kept ? `${kept} partly eaten` : "",
+      tossed.length ? `${tossed.length} tossed (${$m(tossed.reduce((s, i) => s + wasteOf(i), 0))} wasted)` : ""].filter(Boolean);
+    toast(parts.length ? `Check-in done: ${parts.join(" · ")}` : "Got it. We'll ask again tomorrow.");
+  }, (eaten.length || tossed.length) && !reduceMotion() ? 460 : 0);
+}
+function toggleFact(id){
+  if (openFact === id) openFact = null;
+  else { openFact = id; factTurn.set(id, factTurn.has(id) ? factTurn.get(id) + 1 : 0); } // each reopen shows the next fact
+  render();
+  document.querySelector(`button[data-emo="${id}"]`)?.focus(); // keep keyboard focus on the emoji
+}
 function renderFridge(){
   const list = active().sort((a, b) => daysLeft(a) - daysLeft(b));
   const out = [];
-  // daily check-in
-  const done = S.answered[today()] || [];
-  const due = list.filter(i => daysLeft(i) <= 2 && !done.includes(i.id)).slice(0, 4);
-  if (due.length){
-    out.push(h("section", {class:"card checkin"},
-      h("h3", {}, `Daily check-in · ${nice(today())}`),
-      ...due.map(i => h("div", {class:"q"},
-        h("div", {class:"txt"}, `Did you eat all the ${i.name.toLowerCase()}?`),
-        h("div", {class:"sub"}, `${daysText(daysLeft(i))} · paid ${$m(i.price)} at ${i.store}`),
-        h("div", {class:"row"},
-          h("button", {class:"btn", onclick: () => closeItem(i.id, "eaten")}, "Eaten"),
-          h("button", {class:"btn", onclick: () => closeItem(i.id, "tossed")}, "Tossed"),
-          h("button", {class:"btn", onclick: () => { (S.answered[today()] ||= []).push(i.id); save(); render(); }}, "Still have it"))
-      )),
-      h("p", {class:"sub", style:"margin-top:6px"}, "One tap each. Items expiring in 2 days or less show up here.")
+  // reminders: only items in the expiring stage (3–5 days left)
+  const snoozed = S.snoozed?.[today()] || [];
+  const soon = list.filter(i => stage(daysLeft(i)) === "expiring" && !snoozed.includes(i.id));
+  if (soon.length){
+    // compact: one chip per food (✕ dismisses it for today), one Plan a meal button for the card
+    out.push(h("section", {class:"card remind"},
+      h("div", {class:"row"}, h("h2", {}, "Coming up"), h("span", {class:"spacer"}), h("span", {class:"pill amber"}, `${soon.length} expiring`)),
+      h("p", {class:"sub", style:"margin:2px 0 10px"}, "These have 3–5 days left. Plan a meal before they turn."),
+      h("div", {class:"remchips"}, ...soon.map(i => h("span", {class:"remchip"},
+        emo(lookOf(i), {anim:"wiggle", id:i.id}), h("span", {}, i.name), h("span", {class:"days amber"}, `${daysLeft(i)}d`),
+        h("button", {type:"button", class:"x", "aria-label": `Dismiss the ${i.name} reminder for today`,
+          onclick: () => { S.snoozed = {[today()]: [...snoozed, i.id]}; save(); render(); }}, "✕")))),
+      h("div", {class:"row", style:"margin-top:10px"},
+        h("button", {class:"btn small primary", onclick: () => { S.tab = "recipes"; save(); render(); window.scrollTo(0,0); }}, "Plan a meal"),
+        h("button", {class:"btn small ghost", onclick: () => { S.snoozed = {[today()]: [...snoozed, ...soon.map(i => i.id)]}; save(); render(); }}, "Dismiss all for today"))
     ));
+  }
+  // daily check-in: two quick screens (what did you eat? then what did you toss?) for urgent and past-date items
+  const done = S.answered[today()] || [];
+  const due = list.filter(i => daysLeft(i) <= 2 && !done.includes(i.id));
+  if (due.length){
+    if (!ci || ci.date !== today()) ci = {date: today(), step: 1, eaten: new Set(), some: new Set(), tossed: new Set()};
+    const step2 = ci.step === 2;
+    const pool = step2 ? due.filter(i => !ateAll(i)) : due;
+    const picked = step2 ? ci.tossed : ci.eaten;
+    const tile = i => {
+      const sel = picked.has(i.id), leftover = i.partial || ci.some.has(i.id);
+      const btn = h("button", {class:"tile " + (step2 ? "toss" : "ate"), type:"button", "data-ci": i.id, "aria-pressed": String(sel),
+        onclick: () => { if (sel){ picked.delete(i.id); if (!step2) ci.some.delete(i.id); } else picked.add(i.id);
+          render(); document.querySelector(`[data-ci="${i.id}"]`)?.focus(); }},
+        emo(lookOf(i)), h("span", {}, i.name, (step2 ? leftover : i.partial) ? h("small", {}, step2 ? "the rest of it" : "some eaten already") : null));
+      if (step2 || !sel) return btn;
+      // picked on "What did you eat?": all of it, or some is left?
+      const all = !ci.some.has(i.id);
+      const opt = (label, on, fn) => h("button", {type:"button", class:"chip", "aria-pressed": String(on), onclick: () => { fn(); render(); }}, label);
+      return h("div", {class:"tilewrap"}, btn, h("div", {class:"tilestep", role:"group", "aria-label": `Did you eat all the ${i.name.toLowerCase()}?`},
+        opt("All of it", all, () => ci.some.delete(i.id)), opt("Some left", !all, () => ci.some.add(i.id))));
+    };
+    out.push(h("section", {class:"card checkin", id:"checkin"},
+      h("h3", {}, `Daily check-in · ${step2 ? 2 : 1} of 2`),
+      h("h2", {}, step2 ? "What did you toss?" : "What did you eat?"),
+      pool.length
+        ? h("div", {class:"tiles"}, ...pool.map(tile))
+        : h("p", {class:"sub", style:"margin:10px 0 12px"}, "You ate all of it. Nice!"),
+      h("div", {class:"row"}, step2 ? [
+        h("button", {class:"btn ghost", onclick: () => { ci.step = 1; render(); }}, "Back"),
+        h("button", {class:"btn primary", onclick: () => finishCheckIn(due)}, "Done")
+      ] : [
+        h("button", {class:"btn primary", onclick: () => { ci.step = 2; render(); }}, "Next")
+      ])
+    ));
+  }
+  // rotating fun fact about the foods in the fridge (filled in by paintFact after render)
+  if (list.length){
+    out.push(h("section", {class:"card funfact", id:"funfact", role:"region", "aria-label":"Fun fact",
+        onmouseenter: () => { factPaused = true; }, onmouseleave: () => { factPaused = false; },
+        onfocusin: () => { factPaused = true; }, onfocusout: () => { factPaused = false; }},
+      h("div", {class:"row"}, h("h3", {style:"margin:0"}, "Fun fact"), h("span", {class:"spacer"}),
+        h("span", {class:"ffcount sub"}),
+        h("button", {type:"button", class:"btn small", "aria-label":"Previous fact", onclick: () => { factIdx--; paintFact(true, true); }}, "‹"),
+        h("button", {type:"button", class:"btn small", "aria-label":"Next fact", onclick: () => { factIdx++; paintFact(true, true); }}, "›")),
+      h("div", {class:"ffbody"})));
   }
   if (!list.length){
     out.push(h("section", {class:"card empty"},
@@ -258,21 +653,31 @@ function renderFridge(){
     return out;
   }
   const red = list.filter(i => daysLeft(i) <= 2).length;
-  out.push(h("section", {class:"card"},
+  let popN = 0;
+  out.push(h("section", {class:"card", id:"eatfirst"},
     h("div", {class:"row"}, h("h2", {}, "Eat this first"), h("span", {class:"spacer"}),
       red ? h("span", {class:"pill red"}, `${red} need attention`) : h("span", {class:"pill green"}, "All fresh")),
-    h("p", {class:"sub", style:"margin:4px 0 6px"}, "Sorted by days left. Dates use the shorter end of the USDA FoodKeeper range, counted from the purchase date."),
+    h("p", {class:"sub", style:"margin:4px 0 6px"}, "Sorted by days left. Dates use the shorter end of the USDA FoodKeeper range, counted from the purchase date. Tap a food’s emoji for a fun fact."),
     h("div", {}, ...list.map(i => {
-      const d = daysLeft(i), t = tone(d);
+      const d = daysLeft(i), t = tone(d), st = stage(d), open = openFact === i.id;
       return h("div", {class:"item"},
-        h("div", {class:"bar " + t}),
+        h("div", {class:"bar " + t + (st === "urgent" ? " pulse" : "")}),
         h("div", {},
-          h("div", {class:"nm"}, i.name),
-          h("div", {class:"meta"}, h("span", {class:"days " + t}, daysText(d)), ` · ${i.storage} · ${$m(i.price)} · `,
-            i.source === "usda" ? `USDA: ${rangeText(i.range)}` : i.source === "label" ? "date from package" : "date you set")),
+          h("div", {class:"nm"}, emo(lookOf(i), {anim: MOTION[st], id: i.id, pop: popIds?.has(i.id) ? popN++ : null,
+            button: {"aria-label": `Fun fact about ${i.name}`, "aria-expanded": String(open), title: "Tap for a fun fact", onclick: () => toggleFact(i.id)}}), i.name),
+          h("div", {class:"meta"}, h("span", {class:"days " + t}, daysText(d)),
+            i.partial ? h("b", {class:"some"}, " · some eaten") : null, ` · ${i.storage} · ${$m(i.price)} · `,
+            i.source === "usda" ? `USDA: ${rangeText(i.range)}` : i.source === "label" ? "date from package" : i.source === "suggested" ? "suggested date, check package" : "date you set"),
+          open ? h("p", {class:"fact"}, h("b", {}, "Fun fact: "), factFor(i, factTurn.get(i.id) || 0)) : null),
         h("div", {class:"acts"},
-          h("button", {class:"btn small", "aria-label": `Mark ${i.name} eaten`, onclick: () => closeItem(i.id, "eaten")}, "Eaten"),
-          h("button", {class:"btn small", "aria-label": `Mark ${i.name} tossed`, onclick: () => closeItem(i.id, "tossed")}, "Tossed")));
+          h("button", {class:"btn small", "aria-label": `Mark ${i.name} eaten`, "aria-expanded": String(ask === i.id),
+            onclick: () => { ask = ask === i.id ? null : i.id; render(); document.querySelector(`[data-ask="${i.id}"]`)?.focus(); }}, "Eaten"),
+          h("button", {class:"btn small", "aria-label": `Mark ${i.partial ? "the rest of " : ""}${i.name} tossed`, onclick: () => closeItem(i.id, "tossed")}, "Tossed")),
+        ask === i.id ? h("div", {class:"ask"},
+          h("span", {class:"q"}, "Did you eat it all?"),
+          h("button", {class:"btn small primary", "data-ask": i.id, onclick: () => { ask = null; render(); closeItem(i.id, "eaten"); }}, "Yes, all of it"),
+          h("button", {class:"btn small", onclick: () => { ask = null; eatSome(i); save(); render(); toast(`Got it. The rest of the ${i.name.toLowerCase()} stays in your fridge`); }}, "No, some is left"),
+          h("button", {class:"btn small ghost", onclick: () => { ask = null; render(); }}, "Cancel")) : null);
     })),
     h("div", {class:"row", style:"margin-top:10px"},
       h("button", {class:"btn primary", onclick: () => { S.tab = "recipes"; render(); }}, "Cook with what expires first"),
@@ -406,11 +811,13 @@ function scoreAgainstKey(id, rows){
     summary:{itemsFound:`${found}/${n}`, usdaMatch:`${matched}/${n}`, wrongAdds: falseAdds.length, perfect: found === n && matched === n && !falseAdds.length}};
 }
 
+const SUGGEST_DAYS = 7;
 function rowExpiry(r){
   const purchase = scan.dateToday ? today() : scan.purchase;
   if (r.labelDate) return {date: r.labelDate, source: "label", range: null};
   const rg = zoneRange(r.fkId, r.storage);
-  if (!rg) return null;
+  // No USDA time (milk, juice...): suggest a week out, clearly marked so the user checks the package
+  if (!rg) return {date: addDays(purchase, SUGGEST_DAYS), source: "suggested", range: null};
   return {date: addDays(purchase, rg[0]), source: "usda", range: rg};
 }
 function confirmScan(){
@@ -418,10 +825,19 @@ function confirmScan(){
   const rows = scan.rows.filter(r => r.include);
   const missing = rows.filter(r => !rowExpiry(r));
   if (missing.length){ toast(`Add a date for: ${missing.map(r => r.name).join(", ")}`); return; }
+  const added = [];
   rows.forEach(r => { const e = rowExpiry(r);
-    S.items.push({id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()), name: r.name, line: r.line, store: scan.store, price: r.price,
-      fkId: r.fkId, storage: r.storage, bought: purchase, expires: e.date, source: e.source, range: e.range, status: "active"}); });
+    const it = {id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()), name: r.name, line: r.line, store: scan.store, price: r.price,
+      fkId: r.fkId, storage: r.storage, bought: purchase, expires: e.date, source: e.source, range: e.range, status: "active"};
+    S.items.push(it); added.push(it); });
   S.receipts.push({store: scan.store, date: purchase, count: rows.length, sample: scan.sampleId});
+  // new emojis pop in on the Fridge tab; fun facts for up to 3 different foods, food-specific facts first
+  popIds = new Set(added.map(i => i.id));
+  factIdx = 0; // the fun fact card starts with the new foods
+  const seen = new Set();
+  S.haul = {date: today(), ids: [...added].sort((a, b) => (FACTS[lookOf(b).key] ? 1 : 0) - (FACTS[lookOf(a).key] ? 1 : 0))
+    .filter(i => { const k = lookOf(i).key || lookOf(i).e; if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 3).map(i => i.id)};
   // privacy: the photo is dropped once the list is saved
   if (scan.url && !scan.sampleId) URL.revokeObjectURL(scan.url);
   scan = null; S.tab = "fridge"; save(); render(); toast(`Added ${rows.length} items to your fridge`);
@@ -485,6 +901,7 @@ function reviewRow(r){
   const e = r.include ? rowExpiry(r) : null;
   const warn = r.include && (r.conf === "low" || r.fkId == null);
   const need = r.include && !e;
+  const anim = e ? MOTION[stage(diff(e.date, today()))] : "";
   const fkOptions = [h("option", {value:""}, "— No USDA match —"), ...FK.map((x, i) => h("option", {value: String(i), selected: i === r.fkId ? true : null}, `${x[0]} (${x[1]})`))];
   const rerender = () => render();
   return h("div", {class:"ritem" + (r.include ? "" : " off") + (warn ? " warn" : "") + (need ? " need" : "")},
@@ -492,6 +909,7 @@ function reviewRow(r){
     h("div", {class:"stack", style:"gap:6px"},
       h("div", {class:"raw"}, `Receipt: ${r.line}`, !r.include && r.reason ? ` · skipped (${r.reason})` : ""),
       h("div", {class:"fields"},
+        emo(foodLook(r.fkId, r.name), {anim}),
         h("input", {type:"text", value: r.name, "aria-label":"Item name", oninput: ev => { r.name = ev.target.value; }}),
         h("input", {type:"number", step:"0.01", value: r.price.toFixed(2), "aria-label":"Price paid", class:"mono", oninput: ev => { r.price = Number(ev.target.value) || 0; }})),
       r.include ? h("div", {class:"fields2"},
@@ -500,8 +918,8 @@ function reviewRow(r){
       r.include ? (e && e.source === "usda"
         ? h("div", {class:"calc"}, `USDA: ${rangeText(e.range)} in the ${r.storage} → use by `, h("b", {}, nice(e.date)), warn ? " · check this match" : "",
             h("button", {class:"btn small ghost", onclick: () => { r.labelDate = e.date; rerender(); }}, "Use package date instead"))
-        : h("div", {class:"row calc"}, need ? "No USDA time for this item here. Enter the date on the package:" : "Date from package:",
-            h("input", {type:"date", class:"date", value: r.labelDate, "aria-label":`Package date for ${r.name}`, onchange: ev => { r.labelDate = ev.target.value; rerender(); }}))) : null
+        : h("div", {class:"row calc"}, e?.source === "suggested" ? `No USDA time for this food, so we picked ${SUGGEST_DAYS} days out. Check the package date:` : "Date from package:",
+            h("input", {type:"date", class:"date" + (e?.source === "suggested" ? " suggest" : ""), value: e?.date || "", "aria-label":`Package date for ${r.name}`, onchange: ev => { r.labelDate = ev.target.value; rerender(); }}))) : null
     ));
 }
 
@@ -560,9 +978,12 @@ Reply with ONLY a JSON array of 3 objects:
   }
   render();
 }
-function cookRecipe(rec){
-  rec.uses.forEach(id => { const it = S.items[id]; if (it && it.status === "active"){ it.status = "eaten"; it.closedOn = today(); } });
-  save(); recipes.list = recipes.list.filter(r => r !== rec); render(); toast(`Enjoy! ${rec.uses.length} items marked as eaten`);
+let cookAsk = null; // recipe showing "Did you use them all up?"
+function cookRecipe(rec, all){
+  const used = rec.uses.map(id => S.items[id]).filter(it => it && it.status === "active");
+  used.forEach(it => { if (all){ it.status = "eaten"; it.closedOn = today(); } else eatSome(it); });
+  cookAsk = null; save(); recipes.list = recipes.list.filter(r => r !== rec); render();
+  toast(all ? `Enjoy! ${used.length} item${used.length === 1 ? "" : "s"} marked as eaten` : `Enjoy! The leftovers stay in your fridge, marked "some eaten"`);
 }
 function renderRecipes(){
   const out = [];
@@ -590,8 +1011,13 @@ function renderRecipes(){
           ...rec.pantry_staples.map(p => h("span", {class:"pill gray"}, p))),
         flags.length ? h("div", {class:"notice bad"}, "Check before cooking: this recipe " + flags.join("; ") + ".") : null,
         h("ol", {}, ...rec.steps.map(s => h("li", {}, s))),
-        h("div", {class:"row"}, h("button", {class:"btn primary", onclick: () => cookRecipe(rec)}, "I cooked this"),
-          h("span", {class:"sub"}, `Marks ${rec.uses.filter(id => byId.has(id)).length} items as eaten`))));
+        cookAsk === rec
+          ? h("div", {class:"ask"}, h("span", {class:"q"}, "Did you use them all up?"),
+              h("button", {class:"btn small primary", "data-cook": "yes", onclick: () => cookRecipe(rec, true)}, "Yes, all used"),
+              h("button", {class:"btn small", onclick: () => cookRecipe(rec, false)}, "Some left over"),
+              h("button", {class:"btn small ghost", onclick: () => { cookAsk = null; render(); }}, "Cancel"))
+          : h("div", {class:"row"}, h("button", {class:"btn primary", onclick: () => { cookAsk = rec; render(); document.querySelector('[data-cook="yes"]')?.focus(); }}, "I cooked this"),
+              h("span", {class:"sub"}, `Uses ${rec.uses.filter(id => byId.has(id)).length} items from your fridge`))));
     });
     out.push(h("p", {class:"foot"}, `Recipes by ${recipes.model}. Always check ingredients for allergies; dates are guidance, not a food-safety guarantee.`));
   }
@@ -602,9 +1028,12 @@ function renderRecipes(){
 function renderWaste(){
   const closed = S.items.filter(i => i.status !== "active" && i.closedOn && diff(today(), i.closedOn) < 30);
   const tossed = closed.filter(i => i.status === "tossed"), eaten = closed.filter(i => i.status === "eaten");
-  const sum = a => a.reduce((s, i) => s + i.price, 0);
+  // a partly eaten food that was tossed counts about half as waste and half as eaten
+  const wasted = a => a.reduce((s, i) => s + wasteOf(i), 0), eatenVal = a => a.reduce((s, i) => s + i.price - wasteOf(i), 0);
+  const tossedVal = wasted(tossed), ateVal = eatenVal(closed);
+  const partly = tossed.filter(i => i.partial).length;
   const byCat = {};
-  tossed.forEach(i => { const c = i.fkId != null ? FK[i.fkId][1].split(" / ").pop() : "Other"; byCat[c] = (byCat[c] || 0) + i.price; });
+  tossed.forEach(i => { const c = i.fkId != null ? FK[i.fkId][1].split(" / ").pop() : "Other"; byCat[c] = (byCat[c] || 0) + wasteOf(i); });
   const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]); const max = cats[0]?.[1] || 1;
   const counts = {}; tossed.forEach(i => counts[i.name] = (counts[i.name] || 0) + 1);
   const top = cats[0]?.[0];
@@ -614,16 +1043,17 @@ function renderWaste(){
   return [
     h("section", {class:"card stack"},
       h("h3", {}, "Money wasted · last 30 days"),
-      h("div", {class:"big", style: tossed.length ? "color:var(--red)" : ""}, $m(sum(tossed))),
-      h("p", {class:"sub"}, tossed.length ? `You threw away ${tossed.length} item${tossed.length === 1 ? "" : "s"} in the last 30 days, valued at what you paid on your receipts.` : "No food tossed in the last 30 days."),
+      h("div", {class:"big", style: tossed.length ? "color:var(--red)" : ""}, $m(tossedVal)),
+      h("p", {class:"sub"}, tossed.length ? `You threw away ${tossed.length} item${tossed.length === 1 ? "" : "s"} in the last 30 days, valued at what you paid on your receipts.` +
+        (partly ? ` ${partly === 1 ? "One was" : partly + " were"} partly eaten first, so ${partly === 1 ? "it counts" : "they count"} as about half.` : "") : "No food tossed in the last 30 days."),
       h("div", {class:"kpis"},
-        h("div", {class:"kpi"}, h("div", {class:"v"}, $m(sum(eaten))), h("div", {class:"l"}, `eaten (${eaten.length} items)`)),
-        h("div", {class:"kpi"}, h("div", {class:"v"}, eaten.length + tossed.length ? Math.round(100 * eaten.length / (eaten.length + tossed.length)) + "%" : "–"), h("div", {class:"l"}, "of finished items were eaten"))),
+        h("div", {class:"kpi"}, h("div", {class:"v"}, $m(ateVal)), h("div", {class:"l"}, `eaten (${eaten.length} item${eaten.length === 1 ? "" : "s"}${partly ? ` + ${partly} partly` : ""})`)),
+        h("div", {class:"kpi"}, h("div", {class:"v"}, ateVal + tossedVal ? Math.round(100 * ateVal / (ateVal + tossedVal)) + "%" : "–"), h("div", {class:"l"}, "of your finished food was eaten, by value"))),
       h("div", {class:"notice info"}, tip)),
     cats.length ? h("section", {class:"card"}, h("h3", {}, "Where the money went"),
       h("div", {class:"bars"}, ...cats.map(([c, v]) => h("div", {class:"b"}, h("span", {}, c), h("div", {class:"t"}, h("i", {style:`width:${Math.max(6, 100 * v / max)}%`})), h("span", {class:"mono"}, $m(v)))))) : null,
     tossed.length ? h("section", {class:"card"}, h("h3", {}, "Tossed items"),
-      h("div", {}, ...tossed.map(i => h("div", {class:"item"}, h("div", {class:"bar red"}), h("div", {}, h("div", {class:"nm"}, i.name), h("div", {class:"meta"}, `${i.store} · tossed ${nice(i.closedOn)}`)), h("div", {class:"mono"}, $m(i.price)))))) : null
+      h("div", {}, ...tossed.map(i => h("div", {class:"item"}, h("div", {class:"bar red"}), h("div", {}, h("div", {class:"nm"}, emo(lookOf(i)), i.name), h("div", {class:"meta"}, `${i.store} · tossed ${nice(i.closedOn)}` + (i.partial ? " · some eaten first" : ""))), h("div", {class:"mono"}, $m(wasteOf(i))))))) : null
   ];
 }
 
@@ -650,13 +1080,34 @@ function renderSettings(){
       h("h3", {}, "Privacy"),
       h("p", {class:"sub"}, "Receipt photos go to Claude only to be read and are never stored. Claude is told to ignore card numbers, member IDs and names. Your item list, diet settings and check-ins stay in this browser. Recipe requests send only item names and diet tags."),
       confirmDelete
-        ? h("div", {class:"row"}, h("span", {}, "Delete everything on this device?"), h("button", {class:"btn small", style:"border-color:var(--red);color:var(--red)", onclick: () => { S = blank(); S.tab = "settings"; confirmDelete = false; scan = null; recipes = null; save(); render(); toast("All data deleted"); }}, "Yes, delete"), h("button", {class:"btn small ghost", onclick: () => { confirmDelete = false; render(); }}, "Cancel"))
+        ? h("div", {class:"row"}, h("span", {}, "Delete everything on this device?"), h("button", {class:"btn small", style:"border-color:var(--red);color:var(--red)", onclick: () => { S = blank(); S.tab = "settings"; confirmDelete = false; scan = null; recipes = null; openFact = null; factTurn.clear(); ci = null; ask = null; cookAsk = null; save(); render(); toast("All data deleted"); }}, "Yes, delete"), h("button", {class:"btn small ghost", onclick: () => { confirmDelete = false; render(); }}, "Cancel"))
         : h("button", {class:"btn small", onclick: () => { confirmDelete = true; render(); }}, "Delete all my data")),
     h("section", {class:"card stack"},
+      h("h3", {}, "Demo mode"),
+      h("label", {class:"row", style:"flex-wrap:nowrap;align-items:flex-start"}, h("input", {type:"checkbox", id:"demo-mode", checked: S.demo, style:"width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--brand)",
+        onchange: e => { S.demo = e.target.checked; if (!S.demo) S.today = null; save(); render(); toast(S.demo ? "Demo mode on" : "Demo mode off: back to today's date"); }}),
+        h("span", {}, "Show the +1 day and +3 days buttons for testing")),
+      h("p", {class:"sub"}, "Handy for demos: skip ahead to see reminders, nudges and the check-in. Turning it off returns the app to today's date.")),
+    h("section", {class:"card stack"},
       h("h3", {}, "How it works"),
-      h("p", {class:"sub"}, `Receipts are read by Claude Sonnet 5.5 (accuracy matters most). Recipes come from Claude Haiku 5.5 (fast and cheap). Shelf life always comes from the USDA FSIS FoodKeeper data (${FK.length} foods, public domain): the app uses the shorter end of each range, counted from the purchase date. AI never guesses how long food lasts.`)),
+      h("p", {class:"sub"}, `Receipts are read by Claude Sonnet 5.5 (accuracy matters most). Recipes come from Claude Haiku 5.5 (fast and cheap). Shelf life always comes from the USDA FSIS FoodKeeper data (${FK.length} foods, public domain): the app uses the shorter end of each range, counted from the purchase date. AI never guesses how long food lasts. When USDA has no time for a food (like milk), the app suggests a date ${SUGGEST_DAYS} days out and marks it so you check the package.`),
+      h("p", {class:"sub"}, "Food with 3–5 days left shows under Coming up. Food with 2 days or less gets a daily check-in: tap what you ate (all of it, or some), then what you tossed. Anything you don't tap stays in your fridge. Tossing food that was partly eaten counts about half its price as waste. The fun facts are built into the app; no AI is used for them.")),
     h("p", {class:"foot"}, "Grocery AI · Applied AI Lab capstone prototype · sample receipts are fictional")
   ];
+}
+
+/* ---------- nudge banner (every tab, while urgent items exist) ---------- */
+function renderNudge(){
+  const urgent = urgentItems();
+  if (!urgent.length || S.later === today()) return null;
+  const first = urgent[0], more = urgent.length - 1;
+  return h("div", {class:"nudge"},
+    emo(lookOf(first), {anim:"bounce"}),
+    h("span", {class:"msg"}, more ? `${first.name} and ${more} more need eating in 2 days or less` : `${first.name} needs eating in 2 days or less`),
+    h("span", {class:"row"},
+      h("button", {class:"btn small", onclick: () => { S.tab = "recipes"; save(); render(); window.scrollTo(0,0); }}, "Cook them"),
+      h("button", {class:"btn small", onclick: goCheckIn}, "Check in"),
+      h("button", {class:"btn small ghost", onclick: () => { S.later = today(); save(); render(); }}, "Later")));
 }
 
 /* ---------- render ---------- */
@@ -664,7 +1115,10 @@ function render(){
   renderHeader();
   const m = document.getElementById("main");
   const views = {fridge: renderFridge, scan: renderScan, recipes: renderRecipes, waste: renderWaste, settings: renderSettings};
-  m.replaceChildren(...(views[S.tab] || renderFridge)().filter(Boolean));
+  // the nudge banner shows on the other tabs; the Fridge tab already has the check-in
+  m.replaceChildren(...[S.tab !== "fridge" ? renderNudge() : null, ...(views[S.tab] || renderFridge)()].filter(Boolean));
+  popIds = null; // the pop-in plays once, right after a scan
+  paintFact();
 }
 render();
 (async () => { try { sample = await window.claude?.use?.("sample") ?? null; } catch(e){ sample = null; } render(); })();
