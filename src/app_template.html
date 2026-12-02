@@ -812,9 +812,11 @@ function scoreAgainstKey(id, rows){
 }
 
 const SUGGEST_DAYS = 7;
+// a package date must be realistic: up to a month before, or 2 years after, the purchase date
+const labelOk = (d, purchase) => /^\d{4}-\d{2}-\d{2}$/.test(d) && diff(d, purchase) >= -30 && diff(d, purchase) <= 730;
 function rowExpiry(r){
   const purchase = scan.dateToday ? today() : scan.purchase;
-  if (r.labelDate) return {date: r.labelDate, source: "label", range: null};
+  if (r.labelDate) return labelOk(r.labelDate, purchase) ? {date: r.labelDate, source: "label", range: null} : null;
   const rg = zoneRange(r.fkId, r.storage);
   // No USDA time (milk, juice...): suggest a week out, clearly marked so the user checks the package
   if (!rg) return {date: addDays(purchase, SUGGEST_DAYS), source: "suggested", range: null};
@@ -824,7 +826,7 @@ function confirmScan(){
   const purchase = scan.dateToday ? today() : scan.purchase;
   const rows = scan.rows.filter(r => r.include);
   const missing = rows.filter(r => !rowExpiry(r));
-  if (missing.length){ toast(`Add a date for: ${missing.map(r => r.name).join(", ")}`); return; }
+  if (missing.length){ toast(`Check the package date for: ${missing.map(r => r.name).join(", ")}`); return; }
   const added = [];
   rows.forEach(r => { const e = rowExpiry(r);
     const it = {id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()), name: r.name, line: r.line, store: scan.store, price: r.price,
@@ -918,7 +920,7 @@ function reviewRow(r){
       r.include ? (e && e.source === "usda"
         ? h("div", {class:"calc"}, `USDA: ${rangeText(e.range)} in the ${r.storage} → use by `, h("b", {}, nice(e.date)), warn ? " · check this match" : "",
             h("button", {class:"btn small ghost", onclick: () => { r.labelDate = e.date; rerender(); }}, "Use package date instead"))
-        : h("div", {class:"row calc"}, e?.source === "suggested" ? `No USDA time for this food, so we picked ${SUGGEST_DAYS} days out. Check the package date:` : "Date from package:",
+        : h("div", {class:"row calc"}, !e ? "That date doesn't look right (it must be within a month before or 2 years after purchase). Check the package:" : e.source === "suggested" ? `No USDA time for this food, so we picked ${SUGGEST_DAYS} days out. Check the package date:` : "Date from package:",
             h("input", {type:"date", class:"date" + (e?.source === "suggested" ? " suggest" : ""), value: e?.date || "", "aria-label":`Package date for ${r.name}`, onchange: ev => { r.labelDate = ev.target.value; rerender(); }}))) : null
     ));
 }
@@ -941,8 +943,8 @@ function dietFlags(rec, byId){
 }
 async function getRecipes(fresh){
   if (!sample){ recipes = {error:"Recipes need the Claude app or claude.ai."}; render(); return; }
-  const list = active().sort((a, b) => daysLeft(a) - daysLeft(b));
-  if (!list.length){ toast("Add groceries first"); return; }
+  const list = active().filter(i => daysLeft(i) >= 0).sort((a, b) => daysLeft(a) - daysLeft(b)); // never cook past-date food
+  if (!list.length){ toast("Nothing in date to cook with. Add groceries first"); return; }
   const soon = list.slice(0, 5), rest = list.slice(5);
   const fmt = i => `${S.items.indexOf(i)}|${i.name}|${daysText(daysLeft(i))}`;
   const prompt = `You plan meals for Grocery AI, an app that helps people use food before it spoils.
@@ -980,20 +982,22 @@ Reply with ONLY a JSON array of 3 objects:
 }
 let cookAsk = null; // recipe showing "Did you use them all up?"
 function cookRecipe(rec, all){
-  const used = rec.uses.map(id => S.items[id]).filter(it => it && it.status === "active");
+  const used = rec.uses.map(id => S.items[id]).filter(it => it && it.status === "active" && daysLeft(it) >= 0);
   used.forEach(it => { if (all){ it.status = "eaten"; it.closedOn = today(); } else eatSome(it); });
   cookAsk = null; save(); recipes.list = recipes.list.filter(r => r !== rec); render();
   toast(all ? `Enjoy! ${used.length} item${used.length === 1 ? "" : "s"} marked as eaten` : `Enjoy! The leftovers stay in your fridge, marked "some eaten"`);
 }
 function renderRecipes(){
   const out = [];
-  const list = active().sort((a, b) => daysLeft(a) - daysLeft(b));
+  const list = active().filter(i => daysLeft(i) >= 0).sort((a, b) => daysLeft(a) - daysLeft(b));
+  const past = active().filter(i => daysLeft(i) < 0).length;
   out.push(h("section", {class:"card stack"},
     h("h2", {}, "Cook with what expires first"),
     h("p", {class:"sub"}, "Claude Haiku 5.5 suggests 3 quick meals built around the items with the fewest days left, within your diet settings."),
     h("div", {class:"row"}, h("span", {class:"sub"}, "Diet:"), S.profile.diets.length ? S.profile.diets.map(d => h("span", {class:"pill brand"}, d)) : h("span", {class:"pill gray"}, "No restrictions"),
       h("button", {class:"btn small ghost", onclick: () => { S.tab = "settings"; render(); }}, "Change")),
-    list.length ? h("div", {class:"uses"}, ...list.slice(0, 5).map(i => h("span", {class:"pill " + tone(daysLeft(i))}, `${i.name} · ${daysText(daysLeft(i))}`))) : h("p", {class:"sub"}, "Your fridge is empty. Scan a receipt first."),
+    list.length ? h("div", {class:"uses"}, ...list.slice(0, 5).map(i => h("span", {class:"pill " + tone(daysLeft(i))}, `${i.name} · ${daysText(daysLeft(i))}`))) : h("p", {class:"sub"}, "Nothing in date to cook with. Scan a receipt first."),
+    past ? h("p", {class:"sub"}, `${past} item${past === 1 ? " is" : "s are"} past the date and left out of recipes. Check them on the Fridge tab.`) : null,
     h("div", {class:"row"},
       h("button", {class:"btn primary", disabled: !list.length || recipes?.loading, onclick: () => getRecipes(false)}, recipes?.loading ? "Thinking…" : "Suggest 3 recipes"),
       recipes?.list ? h("button", {class:"btn", disabled: recipes.loading, onclick: () => getRecipes(true)}, "Try different recipes") : null),
@@ -1001,7 +1005,7 @@ function renderRecipes(){
     recipes?.error ? h("div", {class:"notice bad"}, recipes.error) : null
   ));
   if (recipes?.list){
-    const byId = new Map(S.items.map((it, i) => [i, it]).filter(([, it]) => it.status === "active"));
+    const byId = new Map(S.items.map((it, i) => [i, it]).filter(([, it]) => it.status === "active" && daysLeft(it) >= 0));
     recipes.list.forEach(rec => {
       const flags = dietFlags(rec, byId);
       out.push(h("section", {class:"card recipe"},
